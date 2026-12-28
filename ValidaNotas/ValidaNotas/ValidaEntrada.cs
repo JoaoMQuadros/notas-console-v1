@@ -1,30 +1,43 @@
-﻿public class ValidaEntrada
+﻿using System;
+using System.Globalization;
+
+public class ValidaEntrada
 {
-
-    public int ValidadorCaracter()
+    // Aceita somente notas de 0 a 10, com vírgula ou ponto
+    public double ValidadorCaracter()
     {
-        int notaAlunoValida;
-        string notaAluno;
-        bool validEntry = false;
+        while (true)
         {
-            do
+            string texto = LerLinha().Trim().Replace(',', '.');
+            double nota;
+            if (double.TryParse(texto, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out nota) && nota <= 10)
             {
-                notaAluno = Console.ReadLine();
-                int.TryParse(notaAluno, out notaAlunoValida);
-                if (notaAluno != null)
-                {
-                    if (Convert.ToDecimal(notaAluno) >= 0 && Convert.ToDecimal(notaAluno) <= 10)
-                    {
-                        validEntry = true;
-
-                    }
-                    else
-                    {
-                        Console.WriteLine("Você não digitou a nota correga, faça novamente.");
-                    }
-                }
-            } while (validEntry == false);
-            return notaAlunoValida;
+                return nota;
+            }
+            Console.WriteLine("Você não digitou a nota correta, faça novamente.");
         }
+    }
+
+    public string ValidadorNome()
+    {
+        while (true)
+        {
+            string nome = LerLinha().Trim();
+            if (nome.Length > 0)
+            {
+                return nome;
+            }
+            Console.WriteLine("Digite um nome.");
+        }
+    }
+
+    private string LerLinha()
+    {
+        string linha = Console.ReadLine();
+        if (linha == null)
+        {
+            Environment.Exit(0); // entrada encerrada
+        }
+        return linha;
     }
 }

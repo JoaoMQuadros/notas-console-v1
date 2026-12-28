@@ -1,4 +1,7 @@
-﻿namespace IniciandoProgramacaoTeste
+﻿using System;
+using System.Collections.Generic;
+
+namespace IniciandoProgramacaoTeste
 {
     class program
     {
@@ -12,28 +15,28 @@
             recebeNota.RecebeNota();
         }
     }
-
     //---------------------------------------------------------------------------------------------------------------------------//
     public class RecolheNota
     {
         public List<RecebeNota> RecebeNota()
         {
             List<RecebeNota> lstNotasB1 = new List<RecebeNota>();
-            RecebeNome teste = new RecebeNome();
-            teste.lstNotas = new List<RecebeNota>();
+            ValidaEntrada validador = new ValidaEntrada();
             for (int i = 0; i < 2; i++)
             {
+                RecebeNome aluno = new RecebeNome();
+                aluno.lstNotas = new List<RecebeNota>();
                 Console.WriteLine("|***Qual o nome do aluno(a) ?******|");
-                teste.nomeAluno = Console.ReadLine();
+                aluno.nomeAluno = validador.ValidadorNome();
                 for (int j = 0; j < 2; j++)
                 {
                     RecebeNota recebe = new RecebeNota();
-                    ValidaEntrada teste2 = new ValidaEntrada();
                     // Começa a recolher as informações
-                    Console.WriteLine($"|***Qual a nota do {teste.nomeAluno} em Matemática ?***|");
-                    recebe.notaMat = teste2.ValidadorCaracter();
-                    Console.WriteLine($"|***Qual a nota do {teste.nomeAluno} em Português  ?***|");
-                    recebe.notaPor = teste2.ValidadorCaracter();
+                    Console.WriteLine("|***Qual a nota do {0} em Matemática ?***|", aluno.nomeAluno);
+                    recebe.notaMat = validador.ValidadorCaracter();
+                    Console.WriteLine("|***Qual a nota do {0} em Português ?***|", aluno.nomeAluno);
+                    recebe.notaPor = validador.ValidadorCaracter();
+                    aluno.lstNotas.Add(recebe);
                     lstNotasB1.Add(recebe);
                 }
             }
@@ -41,5 +44,4 @@
         }
     }
     //---------------------------------------------------------------------------------------------------------------------------//
-
 }
